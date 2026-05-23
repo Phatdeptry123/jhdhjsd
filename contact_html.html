@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liên hệ — 102 Marketing</title>
+  <meta name="description" content="Liên hệ với 102 Marketing để nhận tư vấn miễn phí về marketing & chuyển đổi số cho doanh nghiệp Phú Quốc." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Contact layout */
+    .contact-layout {
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      gap: 32px; align-items: start;
+    }
+
+    /* Info side */
+    .contact-info-box {
+      background: linear-gradient(160deg, var(--navy) 0%, #0E5ED7 60%, var(--teal) 100%);
+      border-radius: 16px; padding: 36px 32px; color: #fff; position: sticky; top: 80px;
+    }
+    .contact-info-box h3 {
+      font-family: 'Montserrat', sans-serif; font-size: 20px;
+      font-weight: 700; margin-bottom: 8px;
+    }
+    .contact-info-box p { font-size: 13px; color: rgba(255,255,255,.8); line-height: 1.7; margin-bottom: 28px; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      margin-bottom: 20px; padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,.15);
+    }
+    .contact-item:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .contact-icon {
+      width: 40px; height: 40px; background: rgba(255,255,255,.15);
+      border-radius: 10px; display: flex; align-items: center;
+      justify-content: center; font-size: 18px; min-width: 40px;
+    }
+    .contact-item-label { font-size: 11px; color: rgba(255,255,255,.6); margin-bottom: 3px; text-transform: uppercase; letter-spacing: .5px; }
+    .contact-item-value { font-size: 14px; color: #fff; font-weight: 500; }
+    .contact-item-value a { color: #fff; text-decoration: none; }
+    .contact-item-value a:hover { text-decoration: underline; }
+
+    /* Social links */
+    .social-row { display: flex; gap: 10px; margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.15); }
+    .social-btn {
+      flex: 1; padding: 10px 8px; background: rgba(255,255,255,.12);
+      border: none; border-radius: 8px; color: #fff; font-size: 12px;
+      font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif;
+      text-align: center; transition: background .2s; text-decoration: none; display: block;
+    }
+    .social-btn:hover { background: rgba(255,255,255,.25); }
+
+    /* Working hours */
+    .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 20px; }
+    .hour-row { font-size: 12px; }
+    .hour-day { color: rgba(255,255,255,.6); }
+    .hour-time { color: #fff; font-weight: 500; }
+
+    /* Form side */
+    .form-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 36px 32px;
+    }
+    .form-box h3 {
+      font-family: 'Montserrat', sans-serif; font-size: 20px;
+      font-weight: 700; color: var(--navy); margin-bottom: 6px;
+    }
+    body.dark .form-box h3 { color: #c5d8ff; }
+    .form-box .form-sub { font-size: 13px; color: var(--sub); margin-bottom: 24px; line-height: 1.6; }
+
+    /* Service chips */
+    .service-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .chip {
+      padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 500;
+      border: 1.5px solid var(--border); background: transparent; color: var(--sub);
+      cursor: pointer; font-family: 'Poppins', sans-serif; transition: all .2s;
+    }
+    .chip.selected { background: var(--navy); color: #fff; border-color: var(--navy); }
+    body.dark .chip.selected { background: var(--teal); color: #0d1b3e; border-color: var(--teal); }
+
+    /* Form fields */
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-group label { font-size: 12px; font-weight: 600; color: var(--navy); }
+    body.dark .form-group label { color: #c5d8ff; }
+    .form-input, .form-select, .form-textarea {
+      padding: 11px 16px; border: 1.5px solid var(--border); border-radius: 8px;
+      font-size: 13px; font-family: 'Poppins', sans-serif;
+      background: var(--bg); color: var(--sub); outline: none; transition: border .2s;
+      width: 100%;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--teal); }
+    .form-textarea { resize: vertical; min-height: 110px; }
+    .form-select { cursor: pointer; }
+    .budget-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .budget-chip {
+      padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 500;
+      border: 1.5px solid var(--border); background: transparent; color: var(--sub);
+      cursor: pointer; font-family: 'Poppins', sans-serif; transition: all .2s;
+    }
+    .budget-chip.selected { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .form-group .hint { font-size: 11px; color: var(--sub); margin-top: 2px; }
+    .submit-btn {
+      width: 100%; padding: 14px; background: var(--navy); color: #fff; border: none;
+      border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer;
+      font-family: 'Montserrat', sans-serif; transition: opacity .2s; margin-top: 8px;
+    }
+    .submit-btn:hover { opacity: .88; }
+    body.dark .submit-btn { background: var(--teal); color: #0d1b3e; }
+    .form-note { font-size: 11px; color: var(--sub); text-align: center; margin-top: 10px; line-height: 1.6; }
+
+    /* Success message */
+    .success-msg {
+      display: none; background: #e0f9fb; border: 1.5px solid var(--teal);
+      border-radius: 10px; padding: 20px; text-align: center; margin-top: 16px;
+    }
+    .success-msg.show { display: block; }
+    .success-msg h4 { font-family: 'Montserrat', sans-serif; font-size: 15px; color: var(--navy); margin-bottom: 6px; }
+    body.dark .success-msg { background: #0e3a4a; }
+    body.dark .success-msg h4 { color: var(--teal); }
+
+    /* Quick contact cards */
+    .quick-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin-top: 48px; }
+    .quick-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px 16px; text-align: center; transition: transform .2s;
+      text-decoration: none; display: block;
+    }
+    .quick-card:hover { transform: translateY(-3px); }
+    .quick-card .qc-icon { font-size: 28px; margin-bottom: 10px; }
+    .quick-card .qc-label { font-size: 11px; color: var(--sub); margin-bottom: 4px; }
+    .quick-card .qc-value { font-size: 13px; font-weight: 600; color: var(--navy); }
+    body.dark .quick-card .qc-value { color: var(--teal); }
+
+    /* Map placeholder */
+    .map-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; height: 240px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; margin-top: 32px;
+    }
+    .map-overlay {
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+      width: 100%; height: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 12px;
+    }
+    .map-pin { font-size: 36px; animation: bounce 1.5s infinite; }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .map-address { font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 600; color: #fff; }
+    .map-sub { font-size: 12px; color: rgba(255,255,255,.75); }
+    .map-btn {
+      background: rgba(255,255,255,.2); color: #fff; border: 1.5px solid rgba(255,255,255,.4);
+      padding: 8px 20px; border-radius: 20px; font-size: 12px; font-weight: 600;
+      cursor: pointer; font-family: 'Poppins', sans-serif; text-decoration: none;
+      display: inline-block; transition: background .2s;
+    }
+    .map-btn:hover { background: rgba(255,255,255,.35); }
+
+    @media (max-width: 768px) {
+      .contact-layout { grid-template-columns: 1fr; }
+      .contact-info-box { position: static; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">102 <span>MARKETING</span></a>
+  <div class="nav-links">
+    <a href="index.html">Trang chủ</a>
+    <a href="services.html">Dịch vụ</a>
+    <a href="pricing.html">Bảng giá</a>
+    <a href="portfolio.html">Case Study</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html" class="active">Liên hệ</a>
+    <button class="toggle-btn" onclick="toggleDark()" id="toggle-btn">🌙 Dark</button>
+    <a href="#form" class="btn-nav">Tư vấn miễn phí</a>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Trang chủ</a>
+  <a href="services.html">Dịch vụ</a>
+  <a href="pricing.html">Bảng giá</a>
+  <a href="portfolio.html">Case Study</a>
+  <a href="blog.html">Blog</a>
+  <a href="contact.html">Liên hệ</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="badge">💬 Liên hệ với chúng tôi</div>
+  <h1>Hãy cùng <span>bắt đầu</span><br>hành trình của bạn</h1>
+  <p>Tư vấn miễn phí 30 phút — không ràng buộc, không áp lực. Chúng tôi sẽ phân tích và đề xuất giải pháp phù hợp nhất.</p>
+</section>
+
+<!-- QUICK CONTACT CARDS -->
+<section class="section" style="background:var(--bg); padding-bottom: 0">
+  <div class="section-inner">
+    <div class="quick-cards">
+      <a href="tel:0901234567" class="quick-card">
+        <div class="qc-icon">📞</div>
+        <div class="qc-label">Gọi ngay</div>
+        <div class="qc-value">090 123 4567</div>
+      </a>
+      <a href="https://zalo.me/0901234567" class="quick-card" target="_blank">
+        <div class="qc-icon">💬</div>
+        <div class="qc-label">Chat Zalo</div>
+        <div class="qc-value">Nhắn tin ngay</div>
+      </a>
+      <a href="mailto:hello@102marketing.vn" class="quick-card">
+        <div class="qc-icon">✉️</div>
+        <div class="qc-label">Email</div>
+        <div class="qc-value">hello@102marketing.vn</div>
+      </a>
+      <a href="https://fb.com/102marketing" class="quick-card" target="_blank">
+        <div class="qc-icon">📘</div>
+        <div class="qc-label">Facebook</div>
+        <div class="qc-value">fb.com/102marketing</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTACT SECTION -->
+<section class="section" id="form" style="background:var(--bg)">
+  <div class="section-inner">
+    <div class="contact-layout">
+
+      <!-- LEFT: Info -->
+      <div class="contact-info-box">
+        <h3>Thông tin liên hệ</h3>
+        <p>Đội ngũ của chúng tôi luôn sẵn sàng lắng nghe và đồng hành cùng bạn.</p>
+
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Địa chỉ</div>
+            <div class="contact-item-value">Đường Trần Hưng Đạo,<br>Dương Đông, Phú Quốc, Kiên Giang</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-item-label">Điện thoại / Zalo</div>
+            <div class="contact-item-value"><a href="tel:0901234567">090 123 4567</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value"><a href="mailto:hello@102marketing.vn">hello@102marketing.vn</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⏰</div>
+          <div>
+            <div class="contact-item-label">Giờ làm việc</div>
+            <div class="hours-grid">
+              <div class="hour-row"><div class="hour-day">Thứ 2 – 6</div><div class="hour-time">8:00 – 18:00</div></div>
+              <div class="hour-row"><div class="hour-day">Thứ 7</div><div class="hour-time">8:00 – 12:00</div></div>
+              <div class="hour-row"><div class="hour-day">Chủ nhật</div><div class="hour-time">Nghỉ</div></div>
+              <div class="hour-row"><div class="hour-day">Hỗ trợ online</div><div class="hour-time">24/7</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-row">
+          <a href="#" class="social-btn">📘 Facebook</a>
+          <a href="#" class="social-btn">🎵 TikTok</a>
+          <a href="#" class="social-btn">📸 Instagram</a>
+          <a href="#" class="social-btn">💬 Zalo</a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Form -->
+      <div class="form-box">
+        <h3>Gửi yêu cầu tư vấn</h3>
+        <p class="form-sub">Điền thông tin bên dưới — chúng tôi sẽ liên hệ trong vòng <strong>2 giờ làm việc</strong>.</p>
+
+        <!-- Service selection -->
+        <div class="form-group">
+          <label>Dịch vụ bạn quan tâm</label>
+          <div class="service-chips">
+            <button class="chip" onclick="toggleChip(this)">📱 Social Media</button>
+            <button class="chip" onclick="toggleChip(this)">📣 Facebook Ads</button>
+            <button class="chip" onclick="toggleChip(this)">✍️ Content</button>
+            <button class="chip" onclick="toggleChip(this)">🤖 AI Marketing</button>
+            <button class="chip" onclick="toggleChip(this)">🌐 Website</button>
+            <button class="chip" onclick="toggleChip(this)">⚙️ Automation</button>
+            <button class="chip" onclick="toggleChip(this)">🎨 Branding</button>
+            <button class="chip" onclick="toggleChip(this)">📊 Tư vấn chiến lược</button>
+          </div>
+        </div>
+
+        <!-- Name & Phone -->
+        <div class="form-row">
+          <div class="form-group" style="margin-bottom:0">
+            <label>Họ và tên *</label>
+            <input class="form-input" type="text" id="f-name" placeholder="Nguyễn Văn A" />
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label>Số điện thoại *</label>
+            <input class="form-input" type="tel" id="f-phone" placeholder="090 xxx xxxx" />
+          </div>
+        </div>
+
+        <!-- Email & Business -->
+        <div class="form-row" style="margin-top:14px">
+          <div class="form-group" style="margin-bottom:0">
+            <label>Email</label>
+            <input class="form-input" type="email" id="f-email" placeholder="email@cua-ban.com" />
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label>Tên doanh nghiệp</label>
+            <input class="form-input" type="text" id="f-biz" placeholder="Công ty / Cửa hàng của bạn" />
+          </div>
+        </div>
+
+        <!-- Industry -->
+        <div class="form-group" style="margin-top:14px">
+          <label>Ngành nghề</label>
+          <select class="form-select" id="f-industry">
+            <option value="">-- Chọn ngành nghề --</option>
+            <option>Du lịch & Lưu trú</option>
+            <option>Nhà hàng & F&B</option>
+            <option>Bán lẻ & Thương mại</option>
+            <option>Dịch vụ & Spa</option>
+            <option>Bất động sản</option>
+            <option>Giáo dục & Đào tạo</option>
+            <option>Y tế & Sức khỏe</option>
+            <option>Khác</option>
+          </select>
+        </div>
+
+        <!-- Budget -->
+        <div class="form-group">
+          <label>Ngân sách marketing dự kiến / tháng</label>
+          <div class="budget-row">
+            <button class="budget-chip" onclick="selectBudget(this)">Dưới 5tr</button>
+            <button class="budget-chip" onclick="selectBudget(this)">5 – 10tr</button>
+            <button class="budget-chip" onclick="selectBudget(this)">10 – 20tr</button>
+            <button class="budget-chip" onclick="selectBudget(this)">Trên 20tr</button>
+            <button class="budget-chip" onclick="selectBudget(this)">Chưa xác định</button>
+          </div>
+        </div>
+
+        <!-- Message -->
+        <div class="form-group">
+          <label>Mô tả ngắn về nhu cầu của bạn</label>
+          <textarea class="form-textarea" id="f-message" placeholder="Ví dụ: Tôi đang có nhà hàng hải sản tại Phú Quốc, muốn tăng lượng khách qua mạng xã hội và chạy quảng cáo dịp hè..."></textarea>
+          <span class="hint">Càng chi tiết, chúng tôi càng tư vấn chính xác hơn cho bạn.</span>
+        </div>
+
+        <!-- How did you find us -->
+        <div class="form-group">
+          <label>Bạn biết đến 102 Marketing qua đâu?</label>
+          <select class="form-select" id="f-source">
+            <option value="">-- Chọn --</option>
+            <option>Facebook / Instagram</option>
+            <option>TikTok</option>
+            <option>Google tìm kiếm</option>
+            <option>Bạn bè / Người quen giới thiệu</option>
+            <option>Khách hàng cũ giới thiệu</option>
+            <option>Khác</option>
+          </select>
+        </div>
+
+        <button class="submit-btn" onclick="submitForm()">🚀 Gửi yêu cầu tư vấn miễn phí</button>
+        <p class="form-note">🔒 Thông tin của bạn được bảo mật tuyệt đối. Chúng tôi không bao giờ spam.</p>
+
+        <!-- Success message -->
+        <div class="success-msg" id="success-msg">
+          <div style="font-size:32px; margin-bottom:8px">🎉</div>
+          <h4>Đã gửi thành công!</h4>
+          <p style="font-size:13px; color:var(--sub); margin-top:6px">Cảm ơn bạn đã liên hệ! Đội ngũ 102 Marketing sẽ gọi lại cho bạn trong vòng 2 giờ làm việc.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAP -->
+    <div class="map-box">
+      <div class="map-overlay">
+        <div class="map-pin">📍</div>
+        <div class="map-address">102 Marketing — Phú Quốc, Kiên Giang</div>
+        <div class="map-sub">Đường Trần Hưng Đạo, Dương Đông, Phú Quốc</div>
+        <a href="https://maps.google.com/?q=Phu+Quoc+Kien+Giang" target="_blank" class="map-btn">Mở Google Maps →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-wrap">
+  <div class="cta-section">
+    <h2>Còn băn khoăn? Cứ nhắn tin cho chúng tôi!</h2>
+    <p>Không cần chuẩn bị gì cả — chỉ cần kể cho chúng tôi nghe về doanh nghiệp của bạn.</p>
+    <a href="https://zalo.me/0901234567" target="_blank" class="btn-cta">💬 Nhắn Zalo ngay</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="logo-text">102 <span>MARKETING</span></div>
+    <p>Đồng hành cùng doanh nghiệp Phú Quốc trên hành trình phát triển số.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Dịch vụ</h4>
+    <a href="services.html">Social Media</a>
+    <a href="services.html">Facebook Ads</a>
+    <a href="services.html">AI Marketing</a>
+    <a href="services.html">Website & Branding</a>
+  </div>
+  <div class="footer-col">
+    <h4>Công ty</h4>
+    <a href="portfolio.html">Case Study</a>
+    <a href="blog.html">Blog</a>
+    <a href="pricing.html">Bảng giá</a>
+    <a href="contact.html">Liên hệ</a>
+  </div>
+  <div class="footer-col">
+    <h4>Liên hệ</h4>
+    <a href="#">📍 Phú Quốc, Kiên Giang</a>
+    <a href="tel:0901234567">📞 090 123 4567</a>
+    <a href="mailto:hello@102marketing.vn">✉️ hello@102marketing.vn</a>
+    <a href="#">Facebook</a>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 102 Marketing — Phú Quốc. All rights reserved.</div>
+
+<script src="main.js"></script>
+<script>
+  // Toggle service chips
+  function toggleChip(el) { el.classList.toggle('selected'); }
+
+  // Budget single select
+  function selectBudget(el) {
+    document.querySelectorAll('.budget-chip').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  // Form submit
+  function submitForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    if (!name || !phone) {
+      alert('Vui lòng nhập họ tên và số điện thoại để chúng tôi có thể liên hệ lại!');
+      return;
+    }
+    document.getElementById('success-msg').classList.add('show');
+    document.querySelector('.submit-btn').disabled = true;
+    document.querySelector('.submit-btn').textContent = '✅ Đã gửi thành công';
+    document.querySelector('.submit-btn').style.opacity = '.6';
+    document.getElementById('success-msg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // Smooth scroll for #form anchor
+  document.querySelectorAll('a[href="#form"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.getElementById('form').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog — 102 Marketing</title>
+  <meta name="description" content="Kiến thức marketing, chuyển đổi số và tips thực chiến từ đội ngũ 102 Marketing Phú Quốc." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Search bar */
+    .search-wrap {
+      display: flex; gap: 10px; max-width: 480px; margin: 0 auto 32px;
+    }
+    .search-input {
+      flex: 1; padding: 11px 18px; border: 1.5px solid var(--border);
+      border-radius: 8px; font-size: 14px; font-family: 'Poppins', sans-serif;
+      background: var(--bg); color: var(--sub); outline: none; transition: border .2s;
+    }
+    .search-input:focus { border-color: var(--teal); }
+    .search-btn {
+      padding: 11px 20px; background: var(--navy); color: #fff; border: none;
+      border-radius: 8px; font-size: 14px; cursor: pointer; font-family: 'Poppins', sans-serif;
+      transition: opacity .2s;
+    }
+    .search-btn:hover { opacity: .85; }
+    body.dark .search-btn { background: var(--teal); color: #0d1b3e; }
+
+    /* Category tabs */
+    .cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; justify-content: center; }
+    .cat-btn {
+      padding: 7px 16px; border-radius: 20px; font-size: 13px; font-weight: 500;
+      border: 1.5px solid var(--border); background: transparent; color: var(--sub);
+      cursor: pointer; font-family: 'Poppins', sans-serif; transition: all .2s;
+    }
+    .cat-btn:hover, .cat-btn.active {
+      background: var(--navy); color: #fff; border-color: var(--navy);
+    }
+    body.dark .cat-btn:hover, body.dark .cat-btn.active {
+      background: var(--teal); color: #0d1b3e; border-color: var(--teal);
+    }
+
+    /* Featured post */
+    .featured-post {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; margin-bottom: 40px;
+      transition: transform .2s; cursor: pointer;
+    }
+    .featured-post:hover { transform: translateY(-3px); }
+    .featured-visual {
+      background: linear-gradient(135deg, var(--navy) 0%, #0E5ED7 60%, var(--teal) 100%);
+      padding: 40px 32px; display: flex; flex-direction: column; justify-content: space-between; min-height: 280px;
+    }
+    .featured-tag {
+      display: inline-block; background: rgba(255,255,255,.2); color: #fff;
+      font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 20px;
+      letter-spacing: .5px; align-self: flex-start;
+    }
+    .featured-visual h2 {
+      font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 700;
+      color: #fff; line-height: 1.4; margin: 16px 0 0;
+    }
+    .featured-meta { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+    .featured-meta .avatar-sm {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(255,255,255,.3); display: flex; align-items: center;
+      justify-content: center; font-size: 10px; font-weight: 700; color: #fff;
+    }
+    .featured-meta span { font-size: 12px; color: rgba(255,255,255,.8); }
+    .featured-body { padding: 32px 28px; display: flex; flex-direction: column; justify-content: space-between; }
+    .featured-body .excerpt { font-size: 14px; color: var(--sub); line-height: 1.8; margin-bottom: 20px; }
+    .read-more {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 600; color: var(--navy); text-decoration: none; transition: gap .2s;
+    }
+    body.dark .read-more { color: var(--teal); }
+    .read-more:hover { gap: 10px; }
+    .post-stats { display: flex; gap: 16px; margin-top: 16px; }
+    .post-stat { font-size: 12px; color: var(--sub); display: flex; align-items: center; gap: 4px; }
+
+    /* Blog grid */
+    .blog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .blog-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden; transition: transform .2s; cursor: pointer;
+    }
+    .blog-card:hover { transform: translateY(-4px); }
+    .blog-thumb {
+      height: 160px; display: flex; align-items: center; justify-content: center;
+      font-size: 48px; position: relative;
+    }
+    .blog-thumb.c1 { background: linear-gradient(135deg, #0A2F87, #19C6D1); }
+    .blog-thumb.c2 { background: linear-gradient(135deg, #c0392b, var(--coral)); }
+    .blog-thumb.c3 { background: linear-gradient(135deg, #1b5e20, #43a047); }
+    .blog-thumb.c4 { background: linear-gradient(135deg, #4a148c, #9c27b0); }
+    .blog-thumb.c5 { background: linear-gradient(135deg, #0e3a4a, var(--teal)); }
+    .blog-thumb.c6 { background: linear-gradient(135deg, #1a237e, var(--ocean)); }
+    .blog-thumb.c7 { background: linear-gradient(135deg, #bf360c, #ff7043); }
+    .blog-thumb.c8 { background: linear-gradient(135deg, #006064, #00acc1); }
+    .blog-cat {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(255,255,255,.2); color: #fff; font-size: 10px;
+      font-weight: 700; padding: 3px 10px; border-radius: 20px; letter-spacing: .5px;
+    }
+    .blog-content { padding: 18px 18px 14px; }
+    .blog-content h3 {
+      font-family: 'Montserrat', sans-serif; font-size: 14px; font-weight: 700;
+      color: var(--navy); margin-bottom: 8px; line-height: 1.4;
+    }
+    body.dark .blog-content h3 { color: #c5d8ff; }
+    .blog-content p { font-size: 12px; color: var(--sub); line-height: 1.7; margin-bottom: 14px; }
+    .blog-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 18px 14px; font-size: 11px; color: var(--sub);
+    }
+    .blog-footer .tag-sm {
+      background: var(--light); color: var(--navy); padding: 3px 10px;
+      border-radius: 20px; font-size: 11px; font-weight: 600;
+    }
+    body.dark .blog-footer .tag-sm { background: #1e3260; color: var(--teal); }
+
+    /* Sidebar */
+    .blog-layout { display: grid; grid-template-columns: 1fr 280px; gap: 32px; align-items: start; }
+    .sidebar { position: sticky; top: 80px; }
+    .sidebar-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px; margin-bottom: 16px;
+    }
+    .sidebar-box h4 {
+      font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700;
+      color: var(--navy); margin-bottom: 14px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    body.dark .sidebar-box h4 { color: #c5d8ff; }
+    .sidebar-link {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 8px 0; border-bottom: 1px solid var(--border); text-decoration: none;
+    }
+    .sidebar-link:last-child { border-bottom: none; }
+    .sidebar-link .sl-num {
+      min-width: 22px; height: 22px; background: var(--teal); color: #fff;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; margin-top: 1px;
+    }
+    .sidebar-link .sl-title { font-size: 12px; color: var(--sub); line-height: 1.5; transition: color .2s; }
+    .sidebar-link:hover .sl-title { color: var(--teal); }
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag-cloud a {
+      background: var(--light); color: var(--sub); font-size: 11px;
+      padding: 4px 12px; border-radius: 20px; text-decoration: none; transition: all .2s;
+    }
+    .tag-cloud a:hover { background: var(--teal); color: #fff; }
+    .newsletter-input {
+      width: 100%; padding: 10px 14px; border: 1.5px solid var(--border);
+      border-radius: 7px; font-size: 13px; font-family: 'Poppins', sans-serif;
+      background: var(--bg); color: var(--sub); margin-bottom: 8px; outline: none;
+    }
+    .newsletter-input:focus { border-color: var(--teal); }
+    .newsletter-btn {
+      width: 100%; padding: 10px; background: var(--navy); color: #fff; border: none;
+      border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer;
+      font-family: 'Poppins', sans-serif; transition: opacity .2s;
+    }
+    .newsletter-btn:hover { opacity: .85; }
+    body.dark .newsletter-btn { background: var(--teal); color: #0d1b3e; }
+
+    /* Pagination */
+    .pagination { display: flex; gap: 8px; justify-content: center; margin-top: 36px; }
+    .page-btn {
+      width: 38px; height: 38px; border-radius: 8px; border: 1.5px solid var(--border);
+      background: transparent; color: var(--sub); font-size: 14px; cursor: pointer;
+      font-family: 'Poppins', sans-serif; transition: all .2s; display: flex;
+      align-items: center; justify-content: center;
+    }
+    .page-btn:hover, .page-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    body.dark .page-btn:hover, body.dark .page-btn.active { background: var(--teal); color: #0d1b3e; border-color: var(--teal); }
+
+    @media (max-width: 768px) {
+      .featured-post { grid-template-columns: 1fr; }
+      .featured-visual { min-height: 200px; }
+      .blog-layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">102 <span>MARKETING</span></a>
+  <div class="nav-links">
+    <a href="index.html">Trang chủ</a>
+    <a href="services.html">Dịch vụ</a>
+    <a href="pricing.html">Bảng giá</a>
+    <a href="portfolio.html">Case Study</a>
+    <a href="blog.html" class="active">Blog</a>
+    <a href="contact.html">Liên hệ</a>
+    <button class="toggle-btn" onclick="toggleDark()" id="toggle-btn">🌙 Dark</button>
+    <a href="contact.html" class="btn-nav">Tư vấn miễn phí</a>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Trang chủ</a>
+  <a href="services.html">Dịch vụ</a>
+  <a href="pricing.html">Bảng giá</a>
+  <a href="portfolio.html">Case Study</a>
+  <a href="blog.html">Blog</a>
+  <a href="contact.html">Liên hệ</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="badge">📝 Blog & Kiến thức</div>
+  <h1>Tips & Chiến lược<br><span>Marketing thực chiến</span></h1>
+  <p>Chia sẻ kiến thức thực tế về digital marketing, chuyển đổi số và tăng trưởng dành riêng cho doanh nghiệp địa phương.</p>
+</section>
+
+<section class="section" style="background:var(--bg)">
+  <div class="section-inner">
+
+    <!-- Search -->
+    <div class="search-wrap">
+      <input class="search-input" type="text" id="search-input" placeholder="🔍 Tìm bài viết..." oninput="searchPosts()" />
+      <button class="search-btn">Tìm</button>
+    </div>
+
+    <!-- Categories -->
+    <div class="cat-tabs">
+      <button class="cat-btn active" onclick="filterBlog(this,'all')">Tất cả</button>
+      <button class="cat-btn" onclick="filterBlog(this,'social')">Social Media</button>
+      <button class="cat-btn" onclick="filterBlog(this,'ads')">Quảng cáo</button>
+      <button class="cat-btn" onclick="filterBlog(this,'seo')">SEO & Content</button>
+      <button class="cat-btn" onclick="filterBlog(this,'ai')">AI & Automation</button>
+      <button class="cat-btn" onclick="filterBlog(this,'digital')">Chuyển đổi số</button>
+    </div>
+
+    <!-- Featured Post -->
+    <div class="featured-post" data-cat="ai">
+      <div class="featured-visual">
+        <div class="featured-tag">⭐ BÀI VIẾT NỔI BẬT</div>
+        <div>
+          <h2>AI Marketing 2025: Cách doanh nghiệp nhỏ tận dụng trí tuệ nhân tạo để cạnh tranh ngang ngửa tập đoàn lớn</h2>
+          <div class="featured-meta">
+            <div class="avatar-sm">TM</div>
+            <span>Tuấn Minh · 15 tháng 5, 2025 · 8 phút đọc</span>
+          </div>
+        </div>
+      </div>
+      <div class="featured-body">
+        <div>
+          <div class="excerpt">Không còn là đặc quyền của những tập đoàn lớn, AI đã trở nên đủ dễ dùng và rẻ để bất kỳ doanh nghiệp nào ở Phú Quốc cũng có thể ứng dụng. Từ chatbot tự động trả lời khách 24/7, đến AI viết content, phân tích đối thủ và tối ưu quảng cáo...</div>
+          <div class="post-stats">
+            <span class="post-stat">👁 2.4K lượt xem</span>
+            <span class="post-stat">❤️ 186 lượt thích</span>
+            <span class="post-stat">💬 34 bình luận</span>
+          </div>
+        </div>
+        <a href="#" class="read-more">Đọc bài viết đầy đủ →</a>
+      </div>
+    </div>
+
+    <!-- Blog Layout: Grid + Sidebar -->
+    <div class="blog-layout">
+      <!-- Posts Grid -->
+      <div>
+        <div class="blog-grid" id="blog-grid">
+
+          <div class="blog-card" data-cat="social" data-title="7 bí quyết tăng engagement Facebook">
+            <div class="blog-thumb c1"><span>📱</span><div class="blog-cat">SOCIAL MEDIA</div></div>
+            <div class="blog-content">
+              <h3>7 bí quyết tăng Engagement Facebook mà không cần chạy quảng cáo</h3>
+              <p>Engagement thấp dù đăng đều? Đây là 7 thủ thuật thực chiến giúp bài viết của bạn được nhiều người tương tác hơn ngay hôm nay.</p>
+            </div>
+            <div class="blog-footer"><span>12 tháng 5, 2025 · 5 phút</span><span class="tag-sm">Social Media</span></div>
+          </div>
+
+          <div class="blog-card" data-cat="ads" data-title="Facebook Ads ROAS thấp phải làm gì">
+            <div class="blog-thumb c2"><span>📣</span><div class="blog-cat">QUẢNG CÁO</div></div>
+            <div class="blog-content">
+              <h3>Facebook Ads ROAS thấp? 5 nguyên nhân phổ biến và cách khắc phục ngay</h3>
+              <p>ROAS dưới 2x là dấu hiệu cần xem lại chiến dịch. Bài này phân tích 5 lỗi phổ biến nhất mà hầu hết doanh nghiệp mắc phải khi chạy Meta Ads.</p>
+            </div>
+            <div class="blog-footer"><span>8 tháng 5, 2025 · 7 phút</span><span class="tag-sm">Facebook Ads</span></div>
+          </div>
+
+          <div class="blog-card" data-cat="seo" data-title="SEO địa phương cho doanh nghiệp Phú Quốc">
+            <div class="blog-thumb c3"><span>🔍</span><div class="blog-cat">SEO & CONTENT</div></div>
+            <div class="blog-content">
+              <h3>SEO địa phương: Hướng dẫn đưa doanh nghiệp Phú Quốc lên top Google trong 90 ngày</h3>
+              <p>Local SEO là vũ khí mạnh nhất cho doanh nghiệp địa phương. Hướng dẫn từng bước từ Google Business Profile đến backlink địa phương.</p>
+            </div>
+            <div class="blog-footer"><span>3 tháng 5, 2025 · 10 phút</span><span class="tag-sm">SEO</span></div>
+          </div>
+
+          <div class="blog-card" data-cat="ai" data-title="ChatGPT cho marketing doanh nghiệp nhỏ">
+            <div class="blog-thumb c4"><span>🤖</span><div class="blog-cat">AI & AUTOMATION</div></div>
+            <div class="blog-content">
+              <h3>ChatGPT cho marketing: 15 prompt thực tế giúp tiết kiệm 10 giờ/tuần</h3>
+              <p>Không cần kỹ thuật cao, chỉ cần biết cách hỏi đúng. 15 prompt được kiểm chứng thực tế giúp viết content, phân tích đối thủ và lên kế hoạch nhanh hơn.</p>
+            </div>
+            <div class="blog-footer"><span>28 tháng 4, 2025 · 6 phút</span><span class="tag-sm">AI Marketing</span></div>
+          </div>
+
+          <div class="blog-card" data-cat="digital" data-title="Chuyển đổi số cho nhà hàng khách sạn">
+            <div class="blog-thumb c5"><span>⚙️</span><div class="blog-cat">CHUYỂN ĐỔI SỐ</div></div>
+            <div class="blog-content">
+              <h3>Chuyển đổi số cho nhà hàng & khách sạn Phú Quốc: Bắt đầu từ đâu với ngân sách nhỏ?</h3>
+              <p>Không cần đầu tư lớn, chỉ cần đúng thứ tự. Lộ trình 6 bước để số hóa vận hành mà không làm xáo trộn hoạt động hàng ngày.</p>
+            </div>
+            <div class="blog-footer"><span>22 tháng 4, 2025 · 9 phút</span><span class="tag-sm">Digital</span></div>
+          </div>
+
+          <div class="blog-card" data-cat="social" data-title="TikTok cho doanh nghiệp địa phương">
+            <div class="blog-thumb c6"><span>🎬</span><div class="blog-cat">SOCIAL MEDIA</div></div>
+            <div class="blog-content">
+              <h3>TikTok cho doanh nghiệp địa phương: Từ 0 đến viral mà không cần thuê KOL đắt tiền</h3>
+              <p>TikTok đang là kênh rẻ nhất để tiếp cận khách du lịch. Chiến lược content TikTok thực chiến cho nhà hàng, resort và dịch vụ tại Phú Quốc.</p>
+            </div>
+            <div class="blog-footer"><span>15 tháng 4, 2025 · 7 phút</span><span class="tag-sm">TikTok</span></div>
+          </div>
+
+          <div class="blog-card" data-cat="ads" data-title="Google Ads vs Facebook Ads nên chọn gì">
+            <div class="blog-thumb c7"><span>⚡</span><div class="blog-cat">QUẢNG CÁO</div></div>
+            <div class="blog-content">
+              <h3>Google Ads vs Facebook Ads: Doanh nghiệp du lịch Phú Quốc nên chọn kênh nào?</h3>
+              <p>Hai nền tảng, hai chiến lược hoàn toàn khác nhau. Phân tích chi tiết ưu nhược điểm của từng kênh theo đặc thù thị trường Phú Quốc.</p>
+            </div>
+            <div class="blog-footer"><span>10 tháng 4, 2025 · 8 phút</span><span class="tag-sm">Quảng cáo</span></div>
+          </div>
+
+          <div class="blog-card" data-cat="seo" data-title="Content marketing cho khách sạn">
+            <div class="blog-thumb c8"><span>✍️</span><div class="blog-cat">SEO & CONTENT</div></div>
+            <div class="blog-content">
+              <h3>Content marketing cho khách sạn: Kể câu chuyện thương hiệu để khách chọn đặt trực tiếp thay vì qua OTA</h3>
+              <p>OTA lấy đi 15–25% doanh thu mỗi đặt phòng. Content marketing đúng cách giúp bạn giảm phụ thuộc và xây dựng khách hàng trung thành.</p>
+            </div>
+            <div class="blog-footer"><span>5 tháng 4, 2025 · 11 phút</span><span class="tag-sm">Content</span></div>
+          </div>
+
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination">
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <button class="page-btn">→</button>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <!-- Popular posts -->
+        <div class="sidebar-box">
+          <h4>🔥 Bài viết phổ biến</h4>
+          <a href="#" class="sidebar-link">
+            <span class="sl-num">1</span>
+            <span class="sl-title">AI Marketing 2025: Doanh nghiệp nhỏ cạnh tranh với tập đoàn lớn</span>
+          </a>
+          <a href="#" class="sidebar-link">
+            <span class="sl-num">2</span>
+            <span class="sl-title">SEO địa phương: Đưa doanh nghiệp lên top Google trong 90 ngày</span>
+          </a>
+          <a href="#" class="sidebar-link">
+            <span class="sl-num">3</span>
+            <span class="sl-title">TikTok cho doanh nghiệp địa phương: Từ 0 đến viral</span>
+          </a>
+          <a href="#" class="sidebar-link">
+            <span class="sl-num">4</span>
+            <span class="sl-title">Facebook Ads ROAS thấp? 5 nguyên nhân và cách khắc phục</span>
+          </a>
+          <a href="#" class="sidebar-link">
+            <span class="sl-num">5</span>
+            <span class="sl-title">15 prompt ChatGPT giúp tiết kiệm 10 giờ/tuần</span>
+          </a>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="sidebar-box">
+          <h4>📬 Nhận bài viết mới</h4>
+          <p style="font-size:12px; color:var(--sub); margin-bottom:14px; line-height:1.6">Đăng ký để nhận tips marketing thực chiến mỗi tuần. Miễn phí, hủy bất kỳ lúc nào.</p>
+          <input class="newsletter-input" type="email" placeholder="Email của bạn..." />
+          <button class="newsletter-btn">Đăng ký nhận tin</button>
+        </div>
+
+        <!-- Tag cloud -->
+        <div class="sidebar-box">
+          <h4>🏷️ Chủ đề</h4>
+          <div class="tag-cloud">
+            <a href="#">Social Media</a>
+            <a href="#">Facebook Ads</a>
+            <a href="#">SEO</a>
+            <a href="#">TikTok</a>
+            <a href="#">AI Marketing</a>
+            <a href="#">Content</a>
+            <a href="#">Branding</a>
+            <a href="#">Automation</a>
+            <a href="#">Phú Quốc</a>
+            <a href="#">Google Ads</a>
+            <a href="#">Email Marketing</a>
+            <a href="#">CRM</a>
+          </div>
+        </div>
+
+        <!-- CTA box -->
+        <div style="background:linear-gradient(135deg,var(--navy),var(--ocean)); border-radius:12px; padding:22px; text-align:center">
+          <div style="font-size:28px; margin-bottom:10px">🚀</div>
+          <div style="font-family:'Montserrat',sans-serif; font-size:14px; font-weight:700; color:#fff; margin-bottom:8px">Cần tư vấn miễn phí?</div>
+          <p style="font-size:12px; color:rgba(255,255,255,.8); margin-bottom:16px; line-height:1.6">Gặp đội ngũ 102 Marketing — phân tích và đề xuất chiến lược phù hợp cho doanh nghiệp bạn.</p>
+          <a href="contact.html" style="display:block; background:var(--coral); color:#fff; padding:10px; border-radius:8px; font-size:13px; font-weight:700; text-decoration:none; transition:opacity .2s">Đặt lịch tư vấn</a>
+        </div>
+      </aside>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-wrap" style="margin-top:20px">
+  <div class="cta-section">
+    <h2>Muốn nhận kiến thức mới nhất?</h2>
+    <p>Đăng ký nhận bản tin hàng tuần — tips thực chiến, case study mới và xu hướng marketing cập nhật.</p>
+    <a href="#" class="btn-cta" onclick="document.querySelector('.newsletter-input').scrollIntoView({behavior:'smooth'}); return false;">📬 Đăng ký nhận tin miễn phí</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="logo-text">102 <span>MARKETING</span></div>
+    <p>Đồng hành cùng doanh nghiệp Phú Quốc trên hành trình phát triển số.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Dịch vụ</h4>
+    <a href="services.html">Social Media</a>
+    <a href="services.html">Facebook Ads</a>
+    <a href="services.html">AI Marketing</a>
+    <a href="services.html">Website & Branding</a>
+  </div>
+  <div class="footer-col">
+    <h4>Công ty</h4>
+    <a href="portfolio.html">Case Study</a>
+    <a href="blog.html">Blog</a>
+    <a href="pricing.html">Bảng giá</a>
+    <a href="contact.html">Liên hệ</a>
+  </div>
+  <div class="footer-col">
+    <h4>Liên hệ</h4>
+    <a href="#">📍 Phú Quốc, Kiên Giang</a>
+    <a href="tel:0901234567">📞 090 123 4567</a>
+    <a href="mailto:hello@102marketing.vn">✉️ hello@102marketing.vn</a>
+    <a href="#">Facebook</a>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 102 Marketing — Phú Quốc. All rights reserved.</div>
+
+<script src="main.js"></script>
+<script>
+  // Category filter
+  function filterBlog(btn, cat) {
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.blog-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+
+  // Search
+  function searchPosts() {
+    const q = document.getElementById('search-input').value.toLowerCase();
+    document.querySelectorAll('.blog-card').forEach(card => {
+      const title = card.dataset.title.toLowerCase();
+      const text = card.innerText.toLowerCase();
+      card.style.display = (title.includes(q) || text.includes(q)) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Case Study — 102 Marketing</title>
+  <meta name="description" content="Các dự án thực tế và kết quả đo được của 102 Marketing cùng doanh nghiệp Phú Quốc." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Filter tabs */
+    .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 32px; }
+    .filter-btn {
+      padding: 8px 18px; border-radius: 20px; font-size: 13px; font-weight: 500;
+      border: 1.5px solid var(--border); background: transparent; color: var(--sub);
+      cursor: pointer; font-family: 'Poppins', sans-serif; transition: all .2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--navy); color: #fff; border-color: var(--navy);
+    }
+    body.dark .filter-btn:hover, body.dark .filter-btn.active {
+      background: var(--teal); color: #0d1b3e; border-color: var(--teal);
+    }
+
+    /* Case study card */
+    .cs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .cs-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; transition: transform .2s;
+    }
+    .cs-card:hover { transform: translateY(-4px); }
+    .cs-header {
+      padding: 28px 24px 20px;
+      background: linear-gradient(135deg, var(--navy) 0%, #0E5ED7 70%, var(--teal) 100%);
+      position: relative;
+    }
+    .cs-header.coral { background: linear-gradient(135deg, #c0392b 0%, var(--coral) 100%); }
+    .cs-header.teal  { background: linear-gradient(135deg, #0e3a4a 0%, var(--teal) 100%); }
+    .cs-header.ocean { background: linear-gradient(135deg, #1a237e 0%, var(--ocean) 100%); }
+    .cs-header.green { background: linear-gradient(135deg, #1b5e20 0%, #43a047 100%); }
+    .cs-header.purple{ background: linear-gradient(135deg, #4a148c 0%, #9c27b0 100%); }
+    .cs-tag {
+      display: inline-block; background: rgba(255,255,255,.2); color: #fff;
+      font-size: 10px; font-weight: 700; padding: 3px 10px;
+      border-radius: 20px; margin-bottom: 10px; letter-spacing: .5px;
+    }
+    .cs-header h3 {
+      font-family: 'Montserrat', sans-serif; font-size: 16px; font-weight: 700;
+      color: #fff; margin-bottom: 6px;
+    }
+    .cs-header p { font-size: 12px; color: rgba(255,255,255,.8); }
+    .cs-metrics {
+      display: flex; gap: 0; margin-top: 20px;
+      background: rgba(255,255,255,.12); border-radius: 10px; overflow: hidden;
+    }
+    .cs-m { flex: 1; padding: 10px 8px; text-align: center; border-right: 1px solid rgba(255,255,255,.15); }
+    .cs-m:last-child { border-right: none; }
+    .cs-m-num { font-family: 'Montserrat', sans-serif; font-size: 17px; font-weight: 700; color: #fff; }
+    .cs-m-label { font-size: 10px; color: rgba(255,255,255,.75); margin-top: 2px; }
+    .cs-body { padding: 20px 24px; }
+    .cs-body .challenge { font-size: 12px; color: var(--sub); line-height: 1.7; margin-bottom: 14px; }
+    .cs-solution-list { list-style: none; margin-bottom: 16px; }
+    .cs-solution-list li {
+      font-size: 12px; color: var(--sub); padding: 4px 0;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .cs-solution-list li::before { content: "→"; color: var(--teal); font-weight: 700; }
+    .cs-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 24px; border-top: 1px solid var(--border);
+    }
+    .cs-client { font-size: 12px; color: var(--sub); }
+    .cs-client strong { color: var(--navy); display: block; font-size: 13px; }
+    body.dark .cs-client strong { color: #c5d8ff; }
+    .cs-duration {
+      font-size: 11px; color: var(--sub); background: var(--light);
+      padding: 4px 10px; border-radius: 20px;
+    }
+
+    /* Stats overview */
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0; border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+      margin-bottom: 48px;
+    }
+    .stat-box {
+      padding: 24px 20px; text-align: center; border-right: 1px solid var(--border);
+    }
+    .stat-box:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Montserrat', sans-serif; font-size: 28px; font-weight: 700; color: var(--navy);
+    }
+    body.dark .stat-num { color: var(--teal); }
+    .stat-label { font-size: 12px; color: var(--sub); margin-top: 4px; }
+
+    @media (max-width: 640px) {
+      .stats-bar { grid-template-columns: 1fr 1fr; }
+      .stat-box:nth-child(2) { border-right: none; }
+      .stat-box:nth-child(3) { border-top: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">102 <span>MARKETING</span></a>
+  <div class="nav-links">
+    <a href="index.html">Trang chủ</a>
+    <a href="services.html">Dịch vụ</a>
+    <a href="pricing.html">Bảng giá</a>
+    <a href="portfolio.html" class="active">Case Study</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Liên hệ</a>
+    <button class="toggle-btn" onclick="toggleDark()" id="toggle-btn">🌙 Dark</button>
+    <a href="contact.html" class="btn-nav">Tư vấn miễn phí</a>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Trang chủ</a>
+  <a href="services.html">Dịch vụ</a>
+  <a href="pricing.html">Bảng giá</a>
+  <a href="portfolio.html">Case Study</a>
+  <a href="blog.html">Blog</a>
+  <a href="contact.html">Liên hệ</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="badge">📂 Case Study thực tế</div>
+  <h1>Kết quả <span>thực tế</span><br>từ các đối tác</h1>
+  <p>Không chỉ là lời hứa — đây là những con số và câu chuyện thật từ doanh nghiệp Phú Quốc đã đồng hành cùng 102 Marketing.</p>
+</section>
+
+<!-- STATS BAR -->
+<section class="section" style="background:var(--bg); padding-bottom:0">
+  <div class="section-inner">
+    <div class="stats-bar">
+      <div class="stat-box"><div class="stat-num">150+</div><div class="stat-label">Dự án hoàn thành</div></div>
+      <div class="stat-box"><div class="stat-num">3.8x</div><div class="stat-label">ROI trung bình</div></div>
+      <div class="stat-box"><div class="stat-num">98%</div><div class="stat-label">Khách hàng hài lòng</div></div>
+      <div class="stat-box"><div class="stat-num">5+</div><div class="stat-label">Năm kinh nghiệm</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER + CASE STUDIES -->
+<section class="section" style="background:var(--bg)">
+  <div class="section-inner">
+    <div class="section-tag">Dự án nổi bật</div>
+    <div class="section-title">Case Study theo ngành</div>
+
+    <!-- Filter -->
+    <div class="filter-tabs">
+      <button class="filter-btn active" onclick="filterCS(this,'all')">Tất cả</button>
+      <button class="filter-btn" onclick="filterCS(this,'hotel')">Du lịch & Khách sạn</button>
+      <button class="filter-btn" onclick="filterCS(this,'fnb')">F&B Nhà hàng</button>
+      <button class="filter-btn" onclick="filterCS(this,'retail')">Bán lẻ & Dịch vụ</button>
+      <button class="filter-btn" onclick="filterCS(this,'digital')">Chuyển đổi số</button>
+    </div>
+
+    <!-- Cards -->
+    <div class="cs-grid" id="cs-grid">
+
+      <div class="cs-card" data-cat="hotel">
+        <div class="cs-header">
+          <div class="cs-tag">DU LỊCH & KHÁCH SẠN</div>
+          <h3>Tăng 3x lượt đặt phòng qua Facebook</h3>
+          <p>Chiến dịch Social Media + Ads tổng thể cho resort 4 sao tại Phú Quốc.</p>
+          <div class="cs-metrics">
+            <div class="cs-m"><div class="cs-m-num">+320%</div><div class="cs-m-label">Đặt phòng</div></div>
+            <div class="cs-m"><div class="cs-m-num">3.8x</div><div class="cs-m-label">ROAS</div></div>
+            <div class="cs-m"><div class="cs-m-num">-42%</div><div class="cs-m-label">Chi phí/Lead</div></div>
+          </div>
+        </div>
+        <div class="cs-body">
+          <p class="challenge"><strong>Vấn đề:</strong> Resort mới khai trương, chưa có nhận diện thương hiệu online, phụ thuộc hoàn toàn vào OTA với hoa hồng cao.</p>
+          <ul class="cs-solution-list">
+            <li>Xây dựng fanpage từ 0, đạt 5.000 followers trong 60 ngày</li>
+            <li>Chạy Meta Ads nhắm khách du lịch nội địa cuối tuần</li>
+            <li>Retargeting khách đã xem nhưng chưa đặt phòng</li>
+            <li>Sản xuất 8 video drone quay cảnh resort và biển</li>
+          </ul>
+        </div>
+        <div class="cs-footer">
+          <div class="cs-client"><strong>Pearl Resort & Spa</strong> Phú Quốc</div>
+          <div class="cs-duration">⏱ 3 tháng</div>
+        </div>
+      </div>
+
+      <div class="cs-card" data-cat="fnb">
+        <div class="cs-header coral">
+          <div class="cs-tag">F&B NHÀ HÀNG</div>
+          <h3>Viral TikTok — 2M views, hàng chờ mỗi tối</h3>
+          <p>Chiến lược content TikTok + UGC cho nhà hàng hải sản đặc sản Phú Quốc.</p>
+          <div class="cs-metrics">
+            <div class="cs-m"><div class="cs-m-num">2M+</div><div class="cs-m-label">TikTok views</div></div>
+            <div class="cs-m"><div class="cs-m-num">+180%</div><div class="cs-m-label">Doanh thu</div></div>
+            <div class="cs-m"><div class="cs-m-label">Đặt bàn</div><div class="cs-m-num">Full</div></div>
+          </div>
+        </div>
+        <div class="cs-body">
+          <p class="challenge"><strong>Vấn đề:</strong> Nhà hàng có món ngon nhưng ít người biết, chủ yếu khách lẻ đi ngang. Không có hiện diện online nào.</p>
+          <ul class="cs-solution-list">
+            <li>Xây dựng concept "đặc sản bí mật Phú Quốc" trên TikTok</li>
+            <li>Sản xuất 3 video/tuần theo format trending</li>
+            <li>Hợp tác 5 food blogger địa phương review</li>
+            <li>Triển khai hệ thống đặt bàn online qua Zalo OA</li>
+          </ul>
+        </div>
+        <div class="cs-footer">
+          <div class="cs-client"><strong>Nhà hàng Hải Sản Biển Đông</strong> Phú Quốc</div>
+          <div class="cs-duration">⏱ 2 tháng</div>
+        </div>
+      </div>
+
+      <div class="cs-card" data-cat="digital">
+        <div class="cs-header teal">
+          <div class="cs-tag">CHUYỂN ĐỔI SỐ</div>
+          <h3>Số hóa toàn bộ quy trình — tiết kiệm 60% thời gian</h3>
+          <p>Triển khai CRM + automation workflow cho công ty tour du lịch.</p>
+          <div class="cs-metrics">
+            <div class="cs-m"><div class="cs-m-num">-60%</div><div class="cs-m-label">Thời gian xử lý</div></div>
+            <div class="cs-m"><div class="cs-m-num">2x</div><div class="cs-m-label">Năng suất</div></div>
+            <div class="cs-m"><div class="cs-m-num">-35%</div><div class="cs-m-label">Chi phí vận hành</div></div>
+          </div>
+        </div>
+        <div class="cs-body">
+          <p class="challenge"><strong>Vấn đề:</strong> Quản lý booking thủ công qua Excel và Zalo, hay xảy ra nhầm lẫn, khó theo dõi trạng thái đơn hàng và chăm sóc khách hàng sau tour.</p>
+          <ul class="cs-solution-list">
+            <li>Triển khai CRM HubSpot tùy chỉnh theo quy trình</li>
+            <li>Automation gửi email/Zalo xác nhận booking tự động</li>
+            <li>Tích hợp form đặt tour trực tiếp vào website</li>
+            <li>Dashboard theo dõi doanh thu và tỷ lệ chuyển đổi real-time</li>
+          </ul>
+        </div>
+        <div class="cs-footer">
+          <div class="cs-client"><strong>Đảo Ngọc Travel</strong> Phú Quốc</div>
+          <div class="cs-duration">⏱ 6 tuần</div>
+        </div>
+      </div>
+
+      <div class="cs-card" data-cat="retail">
+        <div class="cs-header ocean">
+          <div class="cs-tag">BÁN LẺ & DỊCH VỤ</div>
+          <h3>SEO Top 3 Google — khách tìm đến tự nhiên</h3>
+          <p>Chiến lược SEO + Content cho chuỗi spa & massage tại Phú Quốc.</p>
+          <div class="cs-metrics">
+            <div class="cs-m"><div class="cs-m-num">Top 3</div><div class="cs-m-label">Google rank</div></div>
+            <div class="cs-m"><div class="cs-m-num">+210%</div><div class="cs-m-label">Organic traffic</div></div>
+            <div class="cs-m"><div class="cs-m-num">+95%</div><div class="cs-m-label">Booking</div></div>
+          </div>
+        </div>
+        <div class="cs-body">
+          <p class="challenge"><strong>Vấn đề:</strong> Chi phí chạy ads ngày càng đắt, cần kênh organic bền vững để giảm phụ thuộc vào paid media.</p>
+          <ul class="cs-solution-list">
+            <li>Nghiên cứu 80+ từ khóa liên quan đến spa Phú Quốc</li>
+            <li>Viết 24 bài blog chuẩn SEO trong 3 tháng</li>
+            <li>Tối ưu Google Business Profile với ảnh và review</li>
+            <li>Xây dựng backlink từ các trang du lịch uy tín</li>
+          </ul>
+        </div>
+        <div class="cs-footer">
+          <div class="cs-client"><strong>Zen Spa Phú Quốc</strong></div>
+          <div class="cs-duration">⏱ 4 tháng</div>
+        </div>
+      </div>
+
+      <div class="cs-card" data-cat="hotel">
+        <div class="cs-header green">
+          <div class="cs-tag">DU LỊCH & KHÁCH SẠN</div>
+          <h3>Branding mới — khách quốc tế tăng 2.5x</h3>
+          <p>Thiết kế lại toàn bộ nhận diện thương hiệu và website đa ngữ cho homestay boutique.</p>
+          <div class="cs-metrics">
+            <div class="cs-m"><div class="cs-m-num">+250%</div><div class="cs-m-label">Khách quốc tế</div></div>
+            <div class="cs-m"><div class="cs-m-num">+120%</div><div class="cs-m-label">ADR tăng</div></div>
+            <div class="cs-m"><div class="cs-m-num">98</div><div class="cs-m-label">PageSpeed</div></div>
+          </div>
+        </div>
+        <div class="cs-body">
+          <p class="challenge"><strong>Vấn đề:</strong> Homestay chất lượng cao nhưng website cũ, không có bản tiếng Anh, ảnh kém. Khách quốc tế không tin tưởng đặt phòng trực tiếp.</p>
+          <ul class="cs-solution-list">
+            <li>Thiết kế lại logo và bộ nhận diện thương hiệu mới</li>
+            <li>Xây dựng website song ngữ Việt-Anh tốc độ cao</li>
+            <li>Tích hợp booking engine trực tiếp, giảm phụ thuộc OTA</li>
+            <li>Sản xuất bộ ảnh và video chuyên nghiệp</li>
+          </ul>
+        </div>
+        <div class="cs-footer">
+          <div class="cs-client"><strong>The Cove Boutique Homestay</strong> Phú Quốc</div>
+          <div class="cs-duration">⏱ 8 tuần</div>
+        </div>
+      </div>
+
+      <div class="cs-card" data-cat="fnb">
+        <div class="cs-header purple">
+          <div class="cs-tag">F&B CAFE</div>
+          <h3>Từ 0 đến 10.000 followers trong 90 ngày</h3>
+          <p>Xây dựng thương hiệu và cộng đồng online cho chuỗi cafe mới khai trương.</p>
+          <div class="cs-metrics">
+            <div class="cs-m"><div class="cs-m-num">10K</div><div class="cs-m-label">Followers</div></div>
+            <div class="cs-m"><div class="cs-m-num">8.4%</div><div class="cs-m-label">Engagement rate</div></div>
+            <div class="cs-m"><div class="cs-m-num">+400%</div><div class="cs-m-label">Walk-in</div></div>
+          </div>
+        </div>
+        <div class="cs-body">
+          <p class="challenge"><strong>Vấn đề:</strong> Chuỗi cafe mới vào thị trường Phú Quốc, cần xây dựng nhận diện thương hiệu nhanh và tạo tiếng vang trước khai trương.</p>
+          <ul class="cs-solution-list">
+            <li>Chiến dịch teaser 30 ngày trước khai trương</li>
+            <li>Mini game tặng voucher thu hút 3.000 người tham gia</li>
+            <li>Hợp tác KOL local review ngày khai trương</li>
+            <li>Duy trì lịch đăng hàng ngày với content đẹp nhất quán</li>
+          </ul>
+        </div>
+        <div class="cs-footer">
+          <div class="cs-client"><strong>Bloom Coffee</strong> Phú Quốc</div>
+          <div class="cs-duration">⏱ 3 tháng</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section" style="background:var(--light)">
+  <div class="section-inner">
+    <div class="section-tag">Khách hàng nói gì</div>
+    <div class="section-title">Đánh giá từ đối tác thực tế</div>
+    <div class="grid-2">
+      <div class="card">
+        <div style="color:var(--coral); font-size:15px; margin-bottom:12px">★★★★★</div>
+        <p style="font-size:13px; font-style:italic; color:var(--sub); line-height:1.8; margin-bottom:16px">"102 Marketing không chỉ làm đúng yêu cầu mà còn chủ động đề xuất ý tưởng mới. Kết quả vượt kỳ vọng hoàn toàn."</p>
+        <div style="display:flex; align-items:center; gap:10px">
+          <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--navy),var(--teal)); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff">TH</div>
+          <div><div style="font-size:13px; font-weight:600; color:var(--navy)">Trần Hương</div><div style="font-size:11px; color:var(--sub)">Pearl Resort & Spa</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div style="color:var(--coral); font-size:15px; margin-bottom:12px">★★★★★</div>
+        <p style="font-size:13px; font-style:italic; color:var(--sub); line-height:1.8; margin-bottom:16px">"Từ khi dùng dịch vụ của 102, tôi gần như không phải lo về marketing nữa. Họ làm chuyên nghiệp và minh bạch từng đồng ngân sách."</p>
+        <div style="display:flex; align-items:center; gap:10px">
+          <div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,var(--coral),#ff9a3c); display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:#fff">MN</div>
+          <div><div style="font-size:13px; font-weight:600; color:var(--navy)">Minh Nghĩa</div><div style="font-size:11px; color:var(--sub)">Nhà hàng Hải Sản Biển Đông</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-wrap">
+  <div class="cta-section">
+    <h2>Doanh nghiệp của bạn có thể là case study tiếp theo</h2>
+    <p>Hãy để chúng tôi phân tích và xây dựng chiến lược phù hợp cho bạn — hoàn toàn miễn phí.</p>
+    <a href="contact.html" class="btn-cta">🚀 Bắt đầu hành trình của bạn</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="logo-text">102 <span>MARKETING</span></div>
+    <p>Đồng hành cùng doanh nghiệp Phú Quốc trên hành trình phát triển số.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Dịch vụ</h4>
+    <a href="services.html">Social Media</a>
+    <a href="services.html">Facebook Ads</a>
+    <a href="services.html">AI Marketing</a>
+    <a href="services.html">Website & Branding</a>
+  </div>
+  <div class="footer-col">
+    <h4>Công ty</h4>
+    <a href="portfolio.html">Case Study</a>
+    <a href="blog.html">Blog</a>
+    <a href="pricing.html">Bảng giá</a>
+    <a href="contact.html">Liên hệ</a>
+  </div>
+  <div class="footer-col">
+    <h4>Liên hệ</h4>
+    <a href="#">📍 Phú Quốc, Kiên Giang</a>
+    <a href="tel:0901234567">📞 090 123 4567</a>
+    <a href="mailto:hello@102marketing.vn">✉️ hello@102marketing.vn</a>
+    <a href="#">Facebook</a>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 102 Marketing — Phú Quốc. All rights reserved.</div>
+
+<script src="main.js"></script>
+<script>
+  function filterCS(btn, cat) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.cs-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+</body>
+</html>

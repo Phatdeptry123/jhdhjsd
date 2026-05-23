@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dịch vụ — 102 Marketing</title>
+  <meta name="description" content="Các dịch vụ marketing & chuyển đổi số của 102 Marketing dành cho doanh nghiệp Phú Quốc." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Service detail card */
+    .svc-block {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 32px;
+      align-items: start;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      margin-bottom: 20px;
+      transition: transform .2s;
+    }
+    .svc-block:hover { transform: translateY(-2px); }
+    .svc-block.reverse { grid-template-columns: 1.6fr 1fr; }
+    .svc-block.reverse .svc-info { order: 1; }
+    .svc-block.reverse .svc-visual { order: 2; }
+    .svc-icon-lg {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: #e0f9fb; display: flex; align-items: center;
+      justify-content: center; font-size: 28px; margin-bottom: 16px;
+    }
+    body.dark .svc-icon-lg { background: #0e3a4a; }
+    .svc-info h3 {
+      font-family: 'Montserrat', sans-serif; font-size: 18px;
+      font-weight: 700; color: var(--navy); margin-bottom: 10px;
+    }
+    body.dark .svc-info h3 { color: #c5d8ff; }
+    .svc-info p { font-size: 13px; color: var(--sub); line-height: 1.8; margin-bottom: 16px; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tag {
+      background: #e0f9fb; color: var(--navy); font-size: 11px;
+      font-weight: 600; padding: 4px 12px; border-radius: 20px;
+    }
+    body.dark .tag { background: #0e3a4a; color: var(--teal); }
+    .feature-check-list { list-style: none; }
+    .feature-check-list li {
+      font-size: 12px; color: var(--sub); padding: 5px 0;
+      display: flex; align-items: center; gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .feature-check-list li:last-child { border-bottom: none; }
+    .feature-check-list li::before { content: "✓"; color: var(--teal); font-weight: 700; font-size: 14px; }
+    .svc-visual {
+      background: linear-gradient(135deg, var(--navy) 0%, #0E5ED7 60%, var(--teal) 100%);
+      border-radius: 12px; padding: 28px 24px; color: #fff; min-height: 200px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .svc-visual .metric-row { display: flex; gap: 16px; margin-top: 16px; }
+    .svc-visual .m-box {
+      flex: 1; background: rgba(255,255,255,.12); border-radius: 10px;
+      padding: 14px 12px; text-align: center;
+    }
+    .svc-visual .m-num { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 700; color: #fff; }
+    .svc-visual .m-label { font-size: 10px; color: rgba(255,255,255,.75); margin-top: 3px; }
+    .svc-visual .visual-title { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.7); }
+
+    /* Process steps */
+    .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0; position: relative; }
+    .step {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 24px 18px; text-align: center; position: relative;
+    }
+    .step:first-child { border-radius: 12px 0 0 12px; }
+    .step:last-child { border-radius: 0 12px 12px 0; }
+    .step:not(:last-child) { border-right: none; }
+    .step-num {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--teal); color: #fff; font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: 16px; display: flex; align-items: center;
+      justify-content: center; margin: 0 auto 12px;
+    }
+    .step h4 { font-size: 13px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+    body.dark .step h4 { color: #c5d8ff; }
+    .step p { font-size: 11px; color: var(--sub); line-height: 1.6; }
+    .arrow-between {
+      position: absolute; right: -1px; top: 50%; transform: translateY(-50%);
+      background: var(--teal); color: #fff; width: 20px; height: 20px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 10px; z-index: 1;
+    }
+
+    @media (max-width: 640px) {
+      .svc-block, .svc-block.reverse { grid-template-columns: 1fr; }
+      .svc-block.reverse .svc-info { order: 2; }
+      .svc-block.reverse .svc-visual { order: 1; }
+      .step:first-child { border-radius: 12px 12px 0 0; }
+      .step:last-child { border-radius: 0 0 12px 12px; }
+      .step:not(:last-child) { border-right: 1px solid var(--border); border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">102 <span>MARKETING</span></a>
+  <div class="nav-links">
+    <a href="index.html">Trang chủ</a>
+    <a href="services.html" class="active">Dịch vụ</a>
+    <a href="pricing.html">Bảng giá</a>
+    <a href="portfolio.html">Case Study</a>
+    <a href="blog.html">Blog</a>
+    <a href="contact.html">Liên hệ</a>
+    <button class="toggle-btn" onclick="toggleDark()" id="toggle-btn">🌙 Dark</button>
+    <a href="contact.html" class="btn-nav">Tư vấn miễn phí</a>
+  </div>
+  <button class="hamburger" onclick="toggleMenu()">☰</button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Trang chủ</a>
+  <a href="services.html">Dịch vụ</a>
+  <a href="pricing.html">Bảng giá</a>
+  <a href="portfolio.html">Case Study</a>
+  <a href="blog.html">Blog</a>
+  <a href="contact.html">Liên hệ</a>
+</div>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="badge">🛠️ Dịch vụ của chúng tôi</div>
+  <h1>Giải pháp <span>toàn diện</span><br>cho doanh nghiệp số</h1>
+  <p>Từ social media đến AI automation — mỗi dịch vụ được thiết kế phù hợp với đặc thù doanh nghiệp địa phương Phú Quốc.</p>
+</section>
+
+<!-- SERVICE 1: Social Media -->
+<section class="section" style="background:var(--bg)">
+  <div class="section-inner">
+    <div class="svc-block">
+      <div class="svc-info">
+        <div class="svc-icon-lg">📱</div>
+        <h3>Social Media Marketing</h3>
+        <p>Xây dựng và phát triển hiện diện thương hiệu trên các nền tảng mạng xã hội. Chúng tôi quản lý toàn bộ từ nội dung, lịch đăng, tương tác đến phân tích hiệu suất.</p>
+        <div class="tag-list">
+          <span class="tag">Facebook</span><span class="tag">Instagram</span>
+          <span class="tag">TikTok</span><span class="tag">Zalo OA</span>
+        </div>
+        <ul class="feature-check-list">
+          <li>Lập kế hoạch nội dung hàng tháng</li>
+          <li>Thiết kế hình ảnh theo brand guide</li>
+          <li>Quản lý bình luận & inbox</li>
+          <li>Báo cáo reach, engagement hàng tuần</li>
+          <li>Tăng trưởng followers tự nhiên</li>
+        </ul>
+        <a href="contact.html" class="btn-primary" style="margin-top:8px">Tư vấn ngay</a>
+      </div>
+      <div class="svc-visual">
+        <div class="visual-title">📊 Hiệu suất trung bình khách hàng</div>
+        <div class="metric-row">
+          <div class="m-box"><div class="m-num">+180%</div><div class="m-label">Reach tăng</div></div>
+          <div class="m-box"><div class="m-num">+240%</div><div class="m-label">Engagement</div></div>
+          <div class="m-box"><div class="m-num">+95%</div><div class="m-label">Followers</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICE 2: Facebook Ads -->
+    <div class="svc-block reverse">
+      <div class="svc-info">
+        <div class="svc-icon-lg">📣</div>
+        <h3>Facebook & Google Ads</h3>
+        <p>Chiến dịch quảng cáo được tối ưu hóa liên tục để đạt ROI cao nhất. Nhắm đúng tệp khách hàng tiềm năng tại Phú Quốc và khách du lịch từ khắp nơi.</p>
+        <div class="tag-list">
+          <span class="tag">Meta Ads</span><span class="tag">Google Ads</span>
+          <span class="tag">Retargeting</span><span class="tag">Lookalike</span>
+        </div>
+        <ul class="feature-check-list">
+          <li>Nghiên cứu & phân tích tệp khách hàng</li>
+          <li>Thiết kế creative ads A/B testing</li>
+          <li>Tối ưu ngân sách theo ngày</li>
+          <li>Theo dõi conversion & ROAS</li>
+          <li>Báo cáo chi tiết hàng tuần</li>
+        </ul>
+        <a href="contact.html" class="btn-primary" style="margin-top:8px">Tư vấn ngay</a>
+      </div>
+      <div class="svc-visual">
+        <div class="visual-title">💰 Kết quả quảng cáo tiêu biểu</div>
+        <div class="metric-row">
+          <div class="m-box"><div class="m-num">3.8x</div><div class="m-label">ROAS TB</div></div>
+          <div class="m-box"><div class="m-num">-42%</div><div class="m-label">CPL giảm</div></div>
+          <div class="m-box"><div class="m-num">+320%</div><div class="m-label">Leads</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICE 3: Content -->
+    <div class="svc-block">
+      <div class="svc-info">
+        <div class="svc-icon-lg">✍️</div>
+        <h3>Content Marketing</h3>
+        <p>Sản xuất nội dung chất lượng cao — từ bài viết blog SEO, video ngắn TikTok đến email marketing — giúp thương hiệu kể câu chuyện của mình một cách thuyết phục.</p>
+        <div class="tag-list">
+          <span class="tag">Blog SEO</span><span class="tag">Video</span>
+          <span class="tag">Email</span><span class="tag">Copywriting</span>
+        </div>
+        <ul class="feature-check-list">
+          <li>Nghiên cứu từ khóa & SEO on-page</li>
+          <li>Viết bài blog chuẩn SEO 1000–2000 từ</li>
+          <li>Script & dựng video ngắn TikTok/Reels</li>
+          <li>Email newsletter thiết kế đẹp</li>
+          <li>Copywriting landing page & quảng cáo</li>
+        </ul>
+        <a href="contact.html" class="btn-primary" style="margin-top:8px">Tư vấn ngay</a>
+      </div>
+      <div class="svc-visual">
+        <div class="visual-title">📈 Tác động SEO & Content</div>
+        <div class="metric-row">
+          <div class="m-box"><div class="m-num">Top 5</div><div class="m-label">Google rank</div></div>
+          <div class="m-box"><div class="m-num">+210%</div><div class="m-label">Organic</div></div>
+          <div class="m-box"><div class="m-num">5.2%</div><div class="m-label">CTR TB</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICE 4: AI -->
+    <div class="svc-block reverse">
+      <div class="svc-info">
+        <div class="svc-icon-lg">🤖</div>
+        <h3>AI Marketing</h3>
+        <p>Ứng dụng trí tuệ nhân tạo để tự động hóa marketing, cá nhân hóa trải nghiệm khách hàng và phân tích dữ liệu chuyên sâu — giúp doanh nghiệp đưa ra quyết định nhanh hơn.</p>
+        <div class="tag-list">
+          <span class="tag">AI Chatbot</span><span class="tag">Automation</span>
+          <span class="tag">Analytics</span><span class="tag">Personalization</span>
+        </div>
+        <ul class="feature-check-list">
+          <li>Triển khai chatbot tự động trả lời 24/7</li>
+          <li>AI content generation & optimization</li>
+          <li>Phân tích sentiment khách hàng</li>
+          <li>Tự động phân loại & nuôi dưỡng leads</li>
+          <li>Dashboard AI analytics real-time</li>
+        </ul>
+        <a href="contact.html" class="btn-primary" style="margin-top:8px">Tư vấn ngay</a>
+      </div>
+      <div class="svc-visual">
+        <div class="visual-title">🧠 Lợi ích AI Marketing</div>
+        <div class="metric-row">
+          <div class="m-box"><div class="m-num">-60%</div><div class="m-label">Thời gian</div></div>
+          <div class="m-box"><div class="m-num">24/7</div><div class="m-label">Tự động</div></div>
+          <div class="m-box"><div class="m-num">+150%</div><div class="m-label">Lead quality</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICE 5: Website -->
+    <div class="svc-block">
+      <div class="svc-info">
+        <div class="svc-icon-lg">🌐</div>
+        <h3>Website & Branding</h3>
+        <p>Thiết kế website chuyên nghiệp, tốc độ cao và nhận diện thương hiệu đồng bộ — tạo ấn tượng mạnh với khách hàng ngay từ cái nhìn đầu tiên.</p>
+        <div class="tag-list">
+          <span class="tag">WordPress</span><span class="tag">Landing Page</span>
+          <span class="tag">UI/UX</span><span class="tag">Brand Identity</span>
+        </div>
+        <ul class="feature-check-list">
+          <li>Thiết kế giao diện theo brand guide</li>
+          <li>Responsive mobile-first</li>
+          <li>Tối ưu tốc độ & Core Web Vitals</li>
+          <li>Logo, bộ nhận diện thương hiệu đầy đủ</li>
+          <li>Bàn giao source + hướng dẫn quản trị</li>
+        </ul>
+        <a href="contact.html" class="btn-primary" style="margin-top:8px">Tư vấn ngay</a>
+      </div>
+      <div class="svc-visual">
+        <div class="visual-title">⚡ Hiệu suất website</div>
+        <div class="metric-row">
+          <div class="m-box"><div class="m-num">98</div><div class="m-label">PageSpeed</div></div>
+          <div class="m-box"><div class="m-num">&lt;1.5s</div><div class="m-label">Load time</div></div>
+          <div class="m-box"><div class="m-num">+85%</div><div class="m-label">Conversion</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICE 6: Automation -->
+    <div class="svc-block reverse">
+      <div class="svc-info">
+        <div class="svc-icon-lg">⚙️</div>
+        <h3>Automation & Chuyển đổi số</h3>
+        <p>Số hóa quy trình vận hành doanh nghiệp — từ quản lý khách hàng, đặt lịch tự động đến tích hợp các hệ thống — giúp tiết kiệm thời gian và tối ưu chi phí vận hành.</p>
+        <div class="tag-list">
+          <span class="tag">CRM</span><span class="tag">Zapier/Make</span>
+          <span class="tag">n8n</span><span class="tag">Digital Transform</span>
+        </div>
+        <ul class="feature-check-list">
+          <li>Tư vấn & lộ trình chuyển đổi số</li>
+          <li>Triển khai CRM quản lý khách hàng</li>
+          <li>Automation workflow (Zapier, Make, n8n)</li>
+          <li>Tích hợp hệ thống đặt lịch, booking</li>
+          <li>Training đội ngũ sử dụng công cụ số</li>
+        </ul>
+        <a href="contact.html" class="btn-primary" style="margin-top:8px">Tư vấn ngay</a>
+      </div>
+      <div class="svc-visual">
+        <div class="visual-title">🔄 Sau khi chuyển đổi số</div>
+        <div class="metric-row">
+          <div class="m-box"><div class="m-num">-70%</div><div class="m-label">Thao tác tay</div></div>
+          <div class="m-box"><div class="m-box"></div><div class="m-num">2x</div><div class="m-label">Năng suất</div></div>
+          <div class="m-box"><div class="m-num">-35%</div><div class="m-label">Chi phí vận hành</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUY TRÌNH LÀM VIỆC -->
+<section class="section" style="background:var(--light)">
+  <div class="section-inner">
+    <div class="section-tag">Quy trình</div>
+    <div class="section-title">Chúng tôi làm việc như thế nào?</div>
+    <div class="section-sub">4 bước đơn giản — từ tư vấn đến triển khai và đo lường kết quả.</div>
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Tư vấn & Phân tích</h4>
+        <p>Lắng nghe nhu cầu, phân tích thị trường và đối thủ cạnh tranh.</p>
+        <div class="arrow-between">→</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Lập chiến lược</h4>
+        <p>Xây dựng kế hoạch chi tiết, ngân sách và KPI rõ ràng.</p>
+        <div class="arrow-between">→</div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Triển khai</h4>
+        <p>Thực thi theo kế hoạch, báo cáo tiến độ thường xuyên.</p>
+        <div class="arrow-between">→</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Đo lường & Tối ưu</h4>
+        <p>Phân tích kết quả, điều chỉnh và cải tiến liên tục.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-wrap">
+  <div class="cta-section">
+    <h2>Không biết nên chọn dịch vụ nào?</h2>
+    <p>Để chúng tôi tư vấn miễn phí — phân tích đúng nhu cầu, đề xuất giải pháp phù hợp nhất.</p>
+    <a href="contact.html" class="btn-cta">📞 Nhận tư vấn miễn phí</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="logo-text">102 <span>MARKETING</span></div>
+    <p>Đồng hành cùng doanh nghiệp Phú Quốc trên hành trình phát triển số.</p>
+  </div>
+  <div class="footer-col">
+    <h4>Dịch vụ</h4>
+    <a href="services.html">Social Media</a>
+    <a href="services.html">Facebook Ads</a>
+    <a href="services.html">AI Marketing</a>
+    <a href="services.html">Website & Branding</a>
+  </div>
+  <div class="footer-col">
+    <h4>Công ty</h4>
+    <a href="portfolio.html">Case Study</a>
+    <a href="blog.html">Blog</a>
+    <a href="pricing.html">Bảng giá</a>
+    <a href="contact.html">Liên hệ</a>
+  </div>
+  <div class="footer-col">
+    <h4>Liên hệ</h4>
+    <a href="#">📍 Phú Quốc, Kiên Giang</a>
+    <a href="tel:0901234567">📞 090 123 4567</a>
+    <a href="mailto:hello@102marketing.vn">✉️ hello@102marketing.vn</a>
+    <a href="#">Facebook</a>
+  </div>
+</footer>
+<div class="footer-bottom">© 2025 102 Marketing — Phú Quốc. All rights reserved.</div>
+
+<script src="main.js"></script>
+</body>
+</html>
